@@ -56,12 +56,12 @@ export default function Navbar() {
           </ul>
 
           {/* CTA */}
-          <Link
+          {/* <Link
             href="mailto:goti.priyanka25@gmail.com"
             className="hidden md:flex items-center gap-2 px-5 py-2 rounded-full text-[14px] font-medium bg-[#1a1a1a] text-white transition-colors duration-300 hover:bg-[#c8956c]"
           >
             Hire me
-          </Link>
+          </Link> */}
 
           {/* Mobile Menu Button */}
           <button
