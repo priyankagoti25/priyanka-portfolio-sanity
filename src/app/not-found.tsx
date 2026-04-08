@@ -2,11 +2,26 @@
 import Link from "next/link";
 export default function NotFound() {
   return (
-    <main style={{ minHeight: "100vh", background: "#faf8f5", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 24px", textAlign: "center" }}>
-      <div className="font-display" style={{ fontSize: "clamp(80px,15vw,160px)", fontWeight: 900, lineHeight: 1, color: "#e8e4df", userSelect: "none" }} aria-hidden>404</div>
-      <h1 className="font-display" style={{ fontSize: 32, fontWeight: 700, color: "#1a1a1a", marginTop: 16, marginBottom: 12 }}>Page not found</h1>
-      <p style={{ color: "#6b6b6b", marginBottom: 32, maxWidth: 320, lineHeight: 1.6 }}>The page you&apos;re looking for doesn&apos;t exist or has been moved.</p>
-      <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 28px", borderRadius: 999, background: "#1a1a1a", color: "white", fontSize: 14, fontWeight: 500, textDecoration: "none" }}>
+    <main className="min-h-screen bg-[#faf8f5] flex flex-col items-center justify-center px-6 text-center">
+      <div
+        className="font-display text-[clamp(80px,15vw,160px)] font-black leading-none text-[#e8e4df] select-none"
+        aria-hidden
+      >
+        404
+      </div>
+
+      <h1 className="font-display text-2xl font-bold text-[#1a1a1a] mt-4 mb-3">
+        Page not found
+      </h1>
+
+      <p className="text-[#6b6b6b] mb-8 max-w-xs leading-relaxed">
+        The page you&apos;re looking for doesn&apos;t exist or has been moved.
+      </p>
+
+      <Link
+        href="/"
+        className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1a1a1a] text-white text-sm font-medium no-underline transition hover:bg-[#c8956c]"
+      >
         ← Back home
       </Link>
     </main>
