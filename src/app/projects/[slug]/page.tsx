@@ -114,7 +114,15 @@ export default async function ProjectPage({
                   Live Site
                 </a>
               )}
-
+              {project.videoUrl && (
+                <Link
+                  href={project.videoUrl}
+                  target="_blank"
+                  className="inline-flex items-center gap-2 px-5 py-[10px] rounded-full bg-[#1a1a1a] text-white text-[13px] font-medium no-underline transition-colors duration-300 hover:bg-[#c8956c]"
+                >
+                  Click here to see project video
+                </Link>
+              )}
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}
@@ -137,17 +145,6 @@ export default async function ProjectPage({
                 fill
                 className="object-cover"
                 priority
-              />
-            </div>
-          )}
-
-          {/* Video */}
-          {project.videoUrl && (
-            <div className="mb-10">
-              <video
-                src={project.videoUrl}
-                controls
-                className="w-full rounded-2xl border border-[#e8e4df]"
               />
             </div>
           )}

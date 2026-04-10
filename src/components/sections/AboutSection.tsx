@@ -21,6 +21,7 @@ interface AboutData {
   bio?: unknown[];
   stats?: { value: string; label: string }[];
   cvUrl?: string;
+  github?: string;
 }
 
 const defaultBio = [
@@ -160,6 +161,14 @@ export default function AboutSection({ about }: { about?: AboutData }) {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#d4cfc9] text-[13px] font-medium text-[#1a1a1a] transition-all duration-200 hover:border-[#c8956c] hover:text-[#c8956c]"
               >
                 LinkedIn
+              </Link>
+
+              <Link
+                href={about?.github || "https://github.com/priyankagoti25"}
+                target="_blank"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#d4cfc9] text-[13px] font-medium text-[#1a1a1a] transition-all duration-200 hover:border-[#c8956c] hover:text-[#c8956c]"
+              >
+                GitHub
               </Link>
 
               {about?.cvUrl && (
