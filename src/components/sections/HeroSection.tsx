@@ -1,9 +1,15 @@
 "use client";
 import { motion } from "motion/react";
-import { ArrowDownIcon, ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
+import {
+  ArrowDownIcon,
+  ArrowTopRightOnSquareIcon,
+} from "@heroicons/react/24/outline";
 import Link from "next/link";
 
-interface Stat { value: string; label: string; }
+interface Stat {
+  value: string;
+  label: string;
+}
 interface Props {
   name?: string;
   tagline?: string;
@@ -29,17 +35,20 @@ export default function HeroSection({
 
   return (
     <section className="relative min-h-screen flex flex-col justify-center px-6 pt-20 pb-10 overflow-hidden">
-
       {/* Background blobs */}
       <div
         aria-hidden
         className="absolute top-0 right-0 w-150 h-150 rounded-full opacity-[0.05] blur-[80px] pointer-events-none"
-        style={{ background: "radial-gradient(circle, #c8956c 0%, transparent 70%)" }}
+        style={{
+          background: "radial-gradient(circle, #c8956c 0%, transparent 70%)",
+        }}
       />
       <div
         aria-hidden
         className="absolute bottom-0 left-0 w-100 h-100 rounded-full opacity-[0.04] blur-[80px] pointer-events-none"
-        style={{ background: "radial-gradient(circle, #c8956c 0%, transparent 70%)" }}
+        style={{
+          background: "radial-gradient(circle, #c8956c 0%, transparent 70%)",
+        }}
       />
 
       {/* Side label */}
@@ -49,15 +58,14 @@ export default function HeroSection({
         transition={{ delay: 1, duration: 0.6 }}
         className="hidden lg:flex absolute left-8 top-1/2 -translate-y-1/2 flex-col items-center gap-3"
       >
-        <div className="h-16 w-px bg-[#d4cfc9]" />
-        <span className="text-[10px] tracking-[0.2em] text-[#9b9b9b] uppercase font-mono [writing-mode:vertical-rl]">
+        <div className="h-16 w-px bg-[#3a3939]" />
+        <span className="text-sm font-bold tracking-[0.2em] text-[#3a3939] uppercase font-mono [writing-mode:vertical-rl]">
           Frontend Developer
         </span>
-        <div className="h-16 w-px bg-[#d4cfc9]" />
+        <div className="h-16 w-px bg-[#3a3939]" />
       </motion.div>
 
       <div className="max-w-6xl mx-auto w-full">
-
         {/* Intro */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -96,7 +104,8 @@ export default function HeroSection({
               <strong className="text-[#1a1a1a] font-semibold">
                 fast, scalable & accessible
               </strong>{" "}
-              web experiences — 4+ years turning designs into production-grade React apps.
+              web experiences — 4+ years turning designs into production-grade
+              React apps.
             </>
           )}
         </motion.p>
