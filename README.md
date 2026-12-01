@@ -10,7 +10,7 @@ Personal portfolio built with Next.js, Tailwind CSS and Sanity CMS. Projects, sk
    npm install
    ```
 
-2. Create `.env.local` and add:
+2. Create `.env` and add:
 
    ```env
    NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
