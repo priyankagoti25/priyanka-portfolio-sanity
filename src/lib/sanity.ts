@@ -41,7 +41,7 @@ export const projectBySlugQuery = `
 
 export const aboutQuery = `
   *[_type == "about"][0] {
-    _id, name, role, tagline, email, phone, location,
+    _id, name, role, tagline, email, location,
     linkedin, github, available, bio,
     "photo": photo{ "url": asset->url },
     stats, cvUrl
@@ -50,7 +50,7 @@ export const aboutQuery = `
 
 export const skillGroupsQuery = `
   *[_type == "skillGroup"] | order(order asc) {
-    _id, category, color, order, skills
+    _id, category, description, color, order, skills
   }
 `;
 

@@ -21,9 +21,8 @@ src/
 ├── components/
 │   ├── sections/
 │   │   ├── HeroSection.tsx
-│   │   ├── AboutSection.tsx
-│   │   ├── SkillsSection.tsx
-│   │   ├── ProjectsSection.tsx
+│   │   ├── SkillsSection.tsx   ← "Expertise"
+│   │   ├── ProjectsSection.tsx ← "Selected work"
 │   │   ├── ExperienceSection.tsx
 │   │   └── ContactSection.tsx
 │   └── ui/
@@ -167,17 +166,54 @@ Images are uploaded **directly** in the Studio — no Cloudinary or external hos
 
 ## 🎨 Design System
 
-| Token | Value | Used for |
+Light theme by default with a dark-mode toggle in the navbar (saved in the browser).
+Colors live as CSS variables in `src/app/globals.css` (`:root` for light, `.dark` for dark).
+
+| Token | Light | Used for |
 |-------|-------|----------|
-| Cream `#faf8f5` | Page background |
-| Charcoal `#1a1a1a` | Primary text, buttons |
-| Muted `#6b6b6b` | Body text |
-| Accent `#c8956c` | Terracotta — highlights |
-| Accent Light `#f0e4d8` | Tag backgrounds |
-| Border `#e8e4df` | Card borders |
-| **Playfair Display** | All headings |
-| **DM Sans** | Body text |
-| **DM Mono** | Labels, tags, code |
+| `--bg` | `#ffffff` | Page background |
+| `--fg` | `#101012` | Headings, buttons |
+| `--muted` | `#5b5f66` | Body text |
+| `--accent` | `#2bd69f` | Mint highlight, italic accent words |
+| `--line` | `#e7e7ea` | Borders |
+
+Fonts: **Inter** (text), **Instrument Serif** italic (accent words), **JetBrains Mono** (labels, tags).
+
+---
+
+## ✉️ Contact form (real email)
+
+The form posts to `/api/contact`, which emails **CONTACT_TO_EMAIL** through SMTP (Nodemailer).
+
+- **Subject** = the visitor's name
+- **Body** = the visitor's message
+- **Reply-To** = the visitor's email, so pressing Reply writes to them
+
+Set these in `.env.local` and in Vercel → Settings → Environment Variables:
+
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USER=goti.priyanka25@gmail.com
+SMTP_PASS=<Gmail App Password, 16 characters>
+CONTACT_TO_EMAIL=goti.priyanka25@gmail.com
+```
+
+Create the App Password at https://myaccount.google.com/apppasswords (needs 2-Step Verification on).
+Mail servers only allow sending "from" an address you own, so the *From* line is your own mailbox
+(shown as "Visitor Name (via portfolio)") and the visitor's address is in *Reply-To* and the message footer.
+
+---
+
+## 🌱 Updating content from the resume
+
+```bash
+npm run seed              # updates About, Skills, Experience. Never touches projects or your photo.
+npm run seed -- --projects   # also re-seeds the 7 starter projects (overwrites Studio edits to them)
+```
+
+Upload your profile photo in Studio → About Me → Profile Photo. The resume button serves `public/resume.pdf`;
+replace that file to update it.
 
 ---
 
@@ -193,8 +229,8 @@ Edit the Google Fonts URL in `src/app/layout.tsx` and update the font-family val
 4. Write a GROQ query in `src/lib/sanity.ts`
 5. Fetch and display in the relevant page component
 
-### Add email to contact form
-Open `src/app/api/contact/route.ts` and integrate [Resend](https://resend.com) (recommended):
+### Contact form email (old Resend note, no longer needed)
+The form already sends email through SMTP (see above). The Resend snippet below is only an alternative:
 ```bash
 npm install resend
 ```

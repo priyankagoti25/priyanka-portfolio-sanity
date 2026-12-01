@@ -1,206 +1,115 @@
 "use client";
-import { motion, useInView } from "motion/react";
-import { useRef } from "react";
-import { BriefcaseIcon, AcademicCapIcon } from "@heroicons/react/24/outline";
-
-interface Experience {
-  _id: string;
-  type: "work" | "education";
-  role: string;
-  company: string;
-  location?: string;
-  startDate?: string;
-  endDate?: string;
-  highlights?: string[];
-  tech?: string[];
-}
-
-const defaultExperiences: Experience[] = [
-  {
-    _id: "1",
-    type: "work",
-    role: "React JS Developer",
-    company: "Freelancer",
-    location: "Remote",
-    startDate: "Sep 2025",
-    endDate: "Present",
-    highlights: [
-      "Working on Swipe Lounge — fixed dashboard layout and UI bugs.",
-      "Refactored legacy class-based components, removed dead code.",
-      "REST API integration and project structure optimisation (TejedTech).",
-    ],
-    tech: [
-      "JavaScript",
-      "TypeScript",
-      "React JS",
-      "Material UI",
-      "React Hook Form",
-      "Redux",
-      "Redux Saga",
-    ],
-  },
-  {
-    _id: "2",
-    type: "work",
-    role: "React JS Developer",
-    company: "BVM Infotech",
-    location: "Surat, India",
-    startDate: "Jul 2021",
-    endDate: "Aug 2025",
-    highlights: [
-      "Built and maintained scalable front-end architecture using React.js and TypeScript.",
-      "Refactored legacy codebases, improving performance by 30% and reducing bundle size.",
-      "Led frontend development on Guardian and Seymour Legal.",
-      "Integrated REST APIs and participated in sprint planning and code reviews.",
-    ],
-    tech: [
-      "JavaScript",
-      "TypeScript",
-      "React JS",
-      "Vue JS",
-      "Tailwind CSS",
-      "Bootstrap",
-      "Material UI",
-      "Vercel",
-      "Docker",
-    ],
-  },
-  {
-    _id: "3",
-    type: "education",
-    role: "Bachelor of Engineering",
-    company: "Gujarat Technological University",
-    location: "Surat, Gujarat, India",
-    // startDate: "2011",
-    // endDate: "2015",
-    highlights: [
-      "Information Technology branch.",
-    ],
-    tech: [],
-  },
-];
+import { motion } from "motion/react";
+import SectionHeader from "../ui/SectionHeader";
+import type { Experience } from "@/lib/types";
 
 export default function ExperienceSection({
-  experiences,
+  experiences = [],
 }: {
   experiences?: Experience[];
 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const display =
-    experiences && experiences.length > 0 ? experiences : defaultExperiences;
+  const work = experiences.filter((e) => e.type !== "education");
+  const edu = experiences.filter((e) => e.type === "education");
+  const items = [...work, ...edu];
 
   return (
-    <section id="experience" ref={ref} className="py-28 px-6 bg-white">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-4 mb-16"
-        >
-          <span className="text-[11px] tracking-[0.2em] text-[#c8956c] uppercase font-mono">
-            04 / Experience
-          </span>
-          <div className="h-px flex-1 bg-[#e8e4df]" />
-        </motion.div>
+    <section id="experience" className="py-24">
+      <div className="wrap">
+        <SectionHeader index="03" label="Experience" />
 
-        {/* Title */}
         <motion.h2
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55, delay: 0.1 }}
-          className="font-display text-[clamp(32px,4vw,48px)] font-bold text-[#1a1a1a] leading-[1.15] mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          className="mt-12 text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.03em]"
         >
-          My journey <span className="text-[#c8956c] italic">so far.</span>
+          Where I&apos;ve been <span className="accent-word">working</span>.
         </motion.h2>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-7 top-0 bottom-0 w-px bg-[#e8e4df]" />
+        {items.length === 0 ? (
+          <p className="mt-14 text-sm text-faint">
+            Add experience entries in Sanity Studio at <code>/studio</code>.
+          </p>
+        ) : (
+          <ol className="relative mt-14 ml-[7px] border-l border-line pl-8 md:pl-12 space-y-14">
+            {items.map((e, i) => {
+              const dates = [e.startDate, e.endDate]
+                .filter(Boolean)
+                .join(" — ");
+              const isEdu = e.type === "education";
+              return (
+                <motion.li
+                  key={e._id}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: Math.min(i, 3) * 0.05 }}
+                  className="relative grid md:grid-cols-[240px_1fr] gap-x-10 gap-y-4"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute -left-[41px] md:-left-[57px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-accent bg-bg"
+                  />
+                  <div>
+                    <div className="mono-label">{dates}</div>
+                    <div className="mt-4 flex items-center gap-3">
+                      <span className="grid place-items-center w-11 h-11 rounded-xl border border-line bg-soft font-semibold text-lg">
+                        {e.company.charAt(0)}
+                      </span>
+                      <div className="flex-1 text-sm leading-tight">
+                        <div className="font-medium">{e.company}</div>
+                        {e.location && (
+                          <div className="text-faint text-xs mt-0.5">
+                            {e.location}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
 
-          <div className="flex flex-col gap-8">
-            {display.map((exp, i) => (
-              <motion.div
-                key={exp._id}
-                initial={{ opacity: 0, y: 24 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.55, delay: 0.15 + i * 0.15 }}
-                className="flex gap-8"
-              >
-                {/* Icon */}
-                <div className="shrink-0 relative z-10">
-                  <div className="w-14 h-14 rounded-full bg-[#f0e4d8] border-2 border-[#e8e4df] flex items-center justify-center">
-                    {exp.type === "work" ? (
-                      <BriefcaseIcon className="w-5.5 h-5.5 text-[#c8956c]" />
-                    ) : (
-                      <AcademicCapIcon className="w-5.5 h-5.5 text-[#c8956c]" />
+                  <div>
+                    <h3 className="text-2xl font-semibold tracking-tight">
+                      {e.role}
+                      {isEdu && (
+                        <span className="chip ml-3 align-middle">
+                          Education
+                        </span>
+                      )}
+                    </h3>
+
+                    {e.highlights && e.highlights.length > 0 && (
+                      <ul className="mt-4 space-y-2.5">
+                        {e.highlights.map((h, k) => (
+                          <li
+                            key={k}
+                            className="flex gap-3 text-[15px] leading-relaxed text-muted"
+                          >
+                            <span
+                              aria-hidden
+                              className="mt-[0.6em] w-0 h-0 shrink-0 border-y-[4px] border-y-transparent border-l-[6px] border-l-accent"
+                            />
+                            {h}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {e.tech && e.tech.length > 0 && (
+                      <div className="mt-5 flex flex-wrap gap-1.5">
+                        {e.tech.map((t) => (
+                          <span key={t} className="chip">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
                     )}
                   </div>
-                </div>
-
-                {/* Card */}
-                <div className="flex-1 bg-[#faf8f5] rounded-[20px] p-8 border border-[#e8e4df] mb-2 transition-all duration-300 hover:border-[#d4cfc9] hover:shadow-[0_4px_20px_rgba(0,0,0,0.05)]">
-                  {/* Header row */}
-                  <div className="flex justify-between items-start gap-4 mb-4 flex-wrap">
-                    <div>
-                      <h3 className="font-display text-[20px] font-bold text-[#1a1a1a] mb-1">
-                        {exp.role}
-                      </h3>
-                      <p className="text-[14px] text-[#c8956c] font-medium">
-                        {exp.company}
-                      </p>
-                    </div>
-
-                    <div className="text-right shrink-0">
-                      <div className="text-[12px] text-[#9b9b9b] font-mono mb-0.5">
-                        {exp.startDate}
-                        {exp.endDate ? ` – ${exp.endDate}` : ""}
-                      </div>
-                      {exp.location && (
-                        <div className="text-[12px] text-[#9b9b9b]">
-                          {exp.location}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Highlights */}
-                  {(exp.highlights || []).length > 0 && (
-                    <ul
-                      className={`flex flex-col gap-2 mb-${
-                        (exp.tech || []).length ? "5" : "0"
-                      }`}
-                    >
-                      {(exp.highlights || []).map((h, hi) => (
-                        <li
-                          key={hi}
-                          className="flex gap-2.5 text-[14px] text-[#6b6b6b] leading-[1.65]"
-                        >
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#c8956c] shrink-0" />
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {/* Tech */}
-                  {(exp.tech || []).length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {(exp.tech || []).map((t) => (
-                        <span key={t} className="tech-tag">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+                </motion.li>
+              );
+            })}
+          </ol>
+        )}
       </div>
     </section>
   );

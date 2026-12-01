@@ -10,11 +10,11 @@ export const aboutSchema = defineType({
     defineField({ name: "role", title: "Job Title", type: "string", initialValue: "Frontend Developer" }),
     defineField({ name: "tagline", title: "Hero Tagline", type: "string", description: "Short punchy line shown in the hero section" }),
     defineField({ name: "email", title: "Email", type: "string" }),
-    defineField({ name: "phone", title: "Phone", type: "string" }),
+    defineField({ name: "phone", title: "Phone (not shown on the website)", type: "string", hidden: true }),
     defineField({ name: "location", title: "Location", type: "string", initialValue: "Surat, Gujarat, India" }),
     defineField({ name: "linkedin", title: "LinkedIn URL", type: "url" }),
     defineField({ name: "github", title: "GitHub URL", type: "url" }),
-    defineField({ name: "available", title: "Available for freelance?", type: "boolean", initialValue: true }),
+    defineField({ name: "available", title: "Open to work? (the site always shows the full-time remote line)", type: "boolean", initialValue: true }),
     defineField({
       name: "bio",
       title: "Bio Paragraphs",

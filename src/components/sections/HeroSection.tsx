@@ -1,175 +1,184 @@
 "use client";
+import Image from "next/image";
 import { motion } from "motion/react";
-import {
-  ArrowDownIcon,
-  ArrowTopRightOnSquareIcon,
-} from "@heroicons/react/24/outline";
-import Link from "next/link";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { About, PROFILE } from "@/lib/types";
 
-interface Stat {
-  value: string;
-  label: string;
-}
-interface Props {
-  name?: string;
-  tagline?: string;
-  stats?: Stat[];
-  email?: string;
-}
+const DEFAULT_TAGLINE =
+  "Frontend Developer with 5 years of experience building scalable, high-performance web applications with React.js, JavaScript and TypeScript. I led frontend development on Guardian and Seymour Legal, and I care about clean components, accessible UI and fast load times.";
 
-const defaultStats: Stat[] = [
-  { value: "4+", label: "Years Experience" },
-  { value: "5+", label: "Projects Shipped" },
-  { value: "React", label: "Primary Stack" },
-];
-
-export default function HeroSection({
-  name = "Priyanka Goti",
-  tagline,
-  stats,
-  email = "goti.priyanka25@gmail.com",
-}: Props) {
-  const displayStats = stats && stats.length > 0 ? stats : defaultStats;
-  const [firstName, ...rest] = name.split(" ");
-  const lastName = rest.join(" ");
+export default function HeroSection({ about }: { about?: About | null }) {
+  const initials = (about?.name || PROFILE.name)
+    .split(" ")
+    .map((p) => p[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-center px-6 pt-20 pb-10 overflow-hidden">
-      {/* Background blobs */}
+    <section className="relative overflow-hidden pt-28 md:pt-32 pb-16">
+      {/* soft background glows */}
       <div
         aria-hidden
-        className="absolute top-0 right-0 w-150 h-150 rounded-full opacity-[0.05] blur-[80px] pointer-events-none"
+        className="pointer-events-none absolute -top-24 right-[-10%] w-[620px] h-[620px] rounded-full blur-3xl opacity-60"
         style={{
-          background: "radial-gradient(circle, #c8956c 0%, transparent 70%)",
+          background:
+            "radial-gradient(circle, var(--accent-soft) 0%, transparent 70%)",
         }}
       />
       <div
         aria-hidden
-        className="absolute bottom-0 left-0 w-100 h-100 rounded-full opacity-[0.04] blur-[80px] pointer-events-none"
+        className="pointer-events-none absolute inset-0 opacity-[0.35]"
         style={{
-          background: "radial-gradient(circle, #c8956c 0%, transparent 70%)",
+          backgroundImage: "radial-gradient(var(--line) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
+          maskImage:
+            "radial-gradient(ellipse at 30% 30%, black 0%, transparent 70%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse at 30% 30%, black 0%, transparent 70%)",
         }}
       />
 
-      {/* Side label */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.6 }}
-        className="hidden lg:flex absolute left-8 top-1/2 -translate-y-1/2 flex-col items-center gap-3"
-      >
-        <div className="h-16 w-px bg-[#3a3939]" />
-        <span className="text-sm font-bold tracking-[0.2em] text-[#3a3939] uppercase font-mono [writing-mode:vertical-rl]">
-          Frontend Developer
-        </span>
-        <div className="h-16 w-px bg-[#3a3939]" />
-      </motion.div>
+      <div className="wrap relative grid lg:grid-cols-[1.25fr_1fr] gap-14 items-center">
+        {/* Left */}
+        <div>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2.5 rounded-full border border-line bg-card/80 backdrop-blur px-4 py-2 font-mono text-xs text-muted"
+          >
+            <span className="relative flex w-2 h-2">
+              <span className="ping-soft absolute inset-0 rounded-full bg-accent" />
+              <span className="relative w-2 h-2 rounded-full bg-accent" />
+            </span>
+            {PROFILE.availability}
+          </motion.div>
 
-      <div className="max-w-6xl mx-auto w-full">
-        {/* Intro */}
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.1, duration: 0.5 }}
+            className="mono-label mt-9"
+          >
+            {about?.name || PROFILE.name} — Portfolio /{" "}
+            {new Date().getFullYear()}
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15, duration: 0.65 }}
+            className="mt-4 text-[clamp(2.4rem,5.2vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
+          >
+            React interfaces
+            <br />
+            that feel <span className="accent-word">effortless</span>.
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.35, duration: 0.5 }}
+            className="mt-9 flex items-center gap-3 font-mono text-[13px]"
+          >
+            <span className="h-px w-10 bg-line" />
+            {about?.role || PROFILE.role}
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.55 }}
+            className="mt-5 max-w-xl text-[17px] leading-[1.7] text-muted"
+          >
+            {about?.tagline || DEFAULT_TAGLINE}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.55 }}
+            className="mt-9 flex flex-wrap items-center gap-3"
+          >
+            <a href="#work" className="btn-primary">
+              View selected work <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <a href="#contact" className="btn-ghost">
+              Get in touch
+            </a>
+            <a
+              href={about?.cvUrl || PROFILE.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs text-muted hover:text-fg px-2 inline-flex items-center gap-1"
+            >
+              resume.pdf <ArrowUpRight className="w-3 h-3" />
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.7, duration: 0.6 }}
+            className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-faint"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5" />
+              {(about?.location || PROFILE.location).split(",").slice(0, 1)}, IN
+            </span>
+            <span>· 5 yrs in frontend</span>
+            <span>· React · JavaScript · TypeScript</span>
+          </motion.div>
+        </div>
+
+        {/* Right: profile photo */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex items-center gap-3 mb-6"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.25, duration: 0.7 }}
+          className="relative mx-auto w-full max-w-[400px] lg:max-w-[440px]"
         >
-          <div className="h-px w-8 bg-[#c8956c]" />
-          <span className="text-[13px] tracking-[0.15em] text-[#c8956c] uppercase font-mono">
-            Hello, I&apos;m
-          </span>
-        </motion.div>
-
-        {/* Name */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="font-display text-[clamp(56px,10vw,120px)] font-black text-[#1a1a1a] leading-[0.92] tracking-[-0.02em] mb-4"
-        >
-          {firstName}
-          <br />
-          <span className="text-[#c8956c] italic">{lastName}</span>
-        </motion.h1>
-
-        {/* Tagline */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-6 max-w-130 text-[18px] text-[#6b6b6b] leading-[1.7] font-light"
-        >
-          {tagline || (
-            <>
-              I craft{" "}
-              <strong className="text-[#1a1a1a] font-semibold">
-                fast, scalable & accessible
-              </strong>{" "}
-              web experiences — 4+ years turning designs into production-grade
-              React apps.
-            </>
-          )}
-        </motion.p>
-
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
-          className="flex flex-wrap gap-10 mt-10 pb-10 border-b border-[#e8e4df]"
-        >
-          {displayStats.map((stat) => (
-            <div key={stat.label}>
-              <div className="font-display text-[26px] font-bold text-[#1a1a1a]">
-                {stat.value}
-              </div>
-              <div className="text-[12px] text-[#9b9b9b] tracking-[0.04em] mt-[2px]">
-                {stat.label}
-              </div>
+          <div
+            aria-hidden
+            className="absolute -inset-6 rounded-[3.5rem] blur-3xl opacity-70"
+            style={{
+              background:
+                "linear-gradient(135deg, var(--accent-soft), transparent 70%)",
+            }}
+          />
+          <div className="relative aspect-square rounded-[2.75rem] border border-line bg-card p-3 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.25)]">
+            <div className="relative w-full h-full rounded-[2.1rem] overflow-hidden bg-soft">
+              {about?.photo?.url ? (
+                <Image
+                  src={about?.photo?.url}
+                  alt={`${about?.name}, ${about?.role}`}
+                  fill
+                  priority
+                  sizes="(min-width:1024px) 440px, 90vw"
+                  className="object-cover"
+                />
+              ) : (
+                <div className="absolute inset-0 grid place-items-center">
+                  <span className="font-serif italic text-[7rem] text-accent/70 select-none">
+                    {initials}
+                  </span>
+                </div>
+              )}
             </div>
-          ))}
-        </motion.div>
+          </div>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.65 }}
-          className="flex flex-wrap gap-4 mt-10"
-        >
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#1a1a1a] text-white text-[14px] font-medium transition-colors duration-300 hover:bg-[#c8956c]"
+          {/* <span className="float-slow absolute -left-3 top-12 rounded-full border border-line bg-card px-3.5 py-1.5 font-mono text-[11px] shadow-sm">
+            React.js
+          </span> */}
+          {/* <span
+            className="float-slow absolute -right-3 bottom-16 rounded-full border border-line bg-card px-3.5 py-1.5 font-mono text-[11px] shadow-sm"
+            style={{ animationDelay: "1.5s" }}
           >
-            View my work
-            <ArrowTopRightOnSquareIcon className="w-4 h-4" />
-          </Link>
-
-          <Link
-            href={`mailto:${email}`}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-[#d4cfc9] text-[#1a1a1a] text-[14px] font-medium transition-all duration-300 hover:border-[#c8956c] hover:text-[#c8956c]"
-          >
-            Get in touch
-          </Link>
+            TypeScript
+          </span> */}
         </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <span className="text-[10px] tracking-[0.2em] text-[#9b9b9b] uppercase font-mono">
-          scroll
-        </span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-        >
-          <ArrowDownIcon className="w-4 h-4 text-[#9b9b9b]" />
-        </motion.div>
-      </motion.div>
     </section>
   );
 }

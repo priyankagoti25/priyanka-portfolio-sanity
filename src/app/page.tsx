@@ -1,15 +1,22 @@
-import { serverClient, aboutQuery, projectsQuery, skillGroupsQuery, experiencesQuery, projectId } from "@/lib/sanity";
+import {
+  serverClient,
+  aboutQuery,
+  projectsQuery,
+  skillGroupsQuery,
+  experiencesQuery,
+  projectId,
+} from "@/lib/sanity";
 import HeroSection from "@/components/sections/HeroSection";
-import AboutSection from "@/components/sections/AboutSection";
 import SkillsSection from "@/components/sections/SkillsSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
 import ContactSection from "@/components/sections/ContactSection";
+import { PROFILE } from "@/lib/types";
 
 export const revalidate = 60;
 
 async function getData() {
-  // Don't fetch if Sanity isn't configured yet — use component defaults
+  // Sanity not configured yet: render with component defaults
   if (projectId === "placeholder") {
     return { about: null, projects: [], skillGroups: [], experiences: [] };
   }
@@ -22,7 +29,7 @@ async function getData() {
     ]);
     return { about, projects, skillGroups, experiences };
   } catch (err) {
-    console.error("Sanity fetch error — using defaults:", err);
+    console.error("Sanity fetch error, using defaults:", err);
     return { about: null, projects: [], skillGroups: [], experiences: [] };
   }
 }
@@ -31,9 +38,15 @@ export default async function HomePage() {
   const { about, projects, skillGroups, experiences } = await getData();
   return (
     <main>
-      <HeroSection name={about?.name} tagline={about?.tagline} stats={about?.stats} email={about?.email} />
-      <AboutSection about={about} />
-      <SkillsSection skillGroups={skillGroups} />
+      <HeroSection
+        // name={about?.name || PROFILE.name}
+        // role={about?.role || PROFILE.role}
+        // tagline={about?.tagline}
+        // location={about?.location || PROFILE.location}
+        // photoUrl={about?.photo?.url}
+        about={about}
+      />
+      <SkillsSection about={about} skillGroups={skillGroups} />
       <ProjectsSection projects={projects} />
       <ExperienceSection experiences={experiences} />
       <ContactSection about={about} />

@@ -1,71 +1,118 @@
 "use client";
-import { motion, useInView } from "motion/react";
-import { useRef } from "react";
-import ProjectCard, { Project } from "../ProjectCard";
+import Link from "next/link";
+import { motion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import SectionHeader from "../ui/SectionHeader";
+
+export interface Project {
+  _id: string;
+  title: string;
+  slug: string;
+  description: string;
+  coverImage?: { url?: string; alt?: string };
+  techStack?: { frontend?: string[]; backend?: string[]; tools?: string[] };
+  liveUrl?: string;
+  githubUrl?: string;
+  featured?: boolean;
+}
+
+function allTech(p: Project) {
+  return [
+    ...(p.techStack?.frontend || []),
+    ...(p.techStack?.backend || []),
+    ...(p.techStack?.tools || []),
+  ];
+}
 
 export default function ProjectsSection({
-  projects,
+  projects = [],
 }: {
   projects?: Project[];
 }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
-  const display = projects || [];
-
   return (
-    <section id="projects" ref={ref} className="py-28 px-6 bg-[#faf8f5]">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-4 mb-16"
-        >
-          <span className="text-[11px] tracking-[0.2em] text-[#c8956c] uppercase font-mono">
-            03 / Projects
-          </span>
-          <div className="h-px flex-1 bg-[#e8e4df]" />
-        </motion.div>
+    <section id="work" className="py-24">
+      <div className="wrap">
+        <SectionHeader
+          index="02"
+          label="Selected work"
+          right={`${String(projects.length).padStart(2, "0")} projects`}
+        />
 
-        {/* Title + count */}
-        <div className="flex justify-between items-end mb-12 flex-wrap gap-4">
+        <div className="mt-12 grid md:grid-cols-[1.2fr_1fr] gap-8 md:gap-16 items-end">
           <motion.h2
-            initial={{ opacity: 0, y: 24 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.55, delay: 0.1 }}
-            className="font-display text-[clamp(32px,4vw,48px)] font-bold text-[#1a1a1a] leading-[1.15]"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+            className="text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold leading-[1.05] tracking-[-0.03em]"
           >
-            Selected <span className="text-[#c8956c] italic">work.</span>
+            Things I&apos;ve <span className="accent-word">built</span>.
           </motion.h2>
-
-          <span className="text-[13px] text-[#9b9b9b] font-mono">
-            {display.length} projects
-          </span>
+          <p className="text-muted leading-relaxed">
+            Each project page covers the problem, my role and the stack.
+          </p>
         </div>
 
-        {/* Empty state */}
-        {display.length === 0 ? (
-          <div className="text-center py-20 text-[#9b9b9b]">
-            <p className="text-[15px]">
-              No projects yet. Add them in your Sanity Studio at{" "}
-              <code className="bg-[#f0e4d8] px-2 py-0.5 rounded-[6px] text-[#c8956c]">
-                /studio
-              </code>
-            </p>
-          </div>
+        {projects.length === 0 ? (
+          <p className="mt-14 text-sm text-faint">
+            No projects yet. Add them in Sanity Studio at <code>/studio</code>.
+          </p>
         ) : (
-          /* Grid */
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-6">
-            {display.map((project, i) => (
-              <ProjectCard
-                key={project._id}
-                project={project}
-                index={i}
-                inView={inView}
-              />
-            ))}
-          </div>
+          <ul className="mt-12 border-t border-line">
+            {projects.map((p, i) => {
+              const tech = allTech(p);
+              return (
+                <motion.li
+                  key={p._id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.45, delay: Math.min(i, 5) * 0.04 }}
+                  className="border-b border-line"
+                >
+                  <Link
+                    href={`/projects/${p.slug}`}
+                    className="group grid items-center gap-x-6 gap-y-3 py-7 px-2 -mx-2 rounded-2xl transition-colors hover:bg-soft md:grid-cols-[56px_minmax(0,1.1fr)_minmax(0,1fr)_44px] grid-cols-[40px_minmax(0,1fr)_44px]"
+                  >
+                    <span className="font-mono text-xs text-ink">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-3 flex-wrap">
+                        <h3 className="text-2xl font-semibold tracking-tight">
+                          {p.title}
+                        </h3>
+                        {p.featured && (
+                          <span className="chip !text-ink !border-accent/40">
+                            Featured
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 text-sm text-muted leading-relaxed line-clamp-2">
+                        {p.description}
+                      </p>
+                    </div>
+
+                    <div className="hidden md:flex flex-wrap gap-1.5">
+                      {tech.slice(0, 5).map((t) => (
+                        <span key={t} className="chip">
+                          {t}
+                        </span>
+                      ))}
+                      {tech.length > 5 && (
+                        <span className="chip">+{tech.length - 5}</span>
+                      )}
+                    </div>
+
+                    <span className="grid place-items-center w-10 h-10 rounded-full border border-line text-muted transition group-hover:bg-btn group-hover:text-btn-fg group-hover:border-transparent">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
+                  </Link>
+                </motion.li>
+              );
+            })}
+          </ul>
         )}
       </div>
     </section>
