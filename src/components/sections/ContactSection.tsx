@@ -79,8 +79,8 @@ export default function ContactSection({ about }: { about?: About | null }) {
               Have a role worth <span className="accent-word">building</span>?
             </motion.h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-              I&apos;m open to full-time remote roles and select freelance work.
-              Send a note and I&apos;ll reply to your email directly.
+              I&apos;m open to full-time remote roles and freelance work. Send a
+              note and I&apos;ll reply to your email directly.
             </p>
 
             <button
